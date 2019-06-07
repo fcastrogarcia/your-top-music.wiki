@@ -7,3 +7,8 @@ Una vez hecho el llamado a la dirección de accounts para obtener el token de ac
 Por último, hice una ruta para obtener un token de acceso nuevo, pasando como parámetro desde el client el refresh token. Igualmente, por algunos inconvenientes que tuve en el frontend con esto, hoy por hoy no está utilizada esta ruta. 
 
 ## Frontend
+### State Management
+El frontend fue desarrollado con React (create-react-app), usando Hooks y Context para la administración del state de la aplicación. Utilicé una mezcla de state manejado localmente por cada componente, tratando de mantener en el Context únicamente aquello que era necesitado por toda la aplicación para evitar el problema del _prop-drilling_ (descendencia de props en el árbol de componentes). Realicé un context para la data fetcheada de Spotify, el token, y una serie de variables que establecen si el token ha caducado y la variable "type", que indica básicamente si el layout de la app está seteado en artistas o canciones. <br>
+El otro context/provider es el que administra la data de reproducción, presente en la sección de canciones. Básicamente necesitaba que cada card con cada canción pudiese acceder a un contexto de donde pudiese leer si había otro tema reproduciéndose actualmente, de modo tal de que se detuviese si otro empezaba a sonar y que no se solaparan las reproducciones. 
+### UI Components
+Fueron desarrollados sin ninguna librería de UI Components, excepto para las grids, para las cuales usé bootstrap que ya venía configurado con create-react-app. 
